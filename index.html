@@ -286,11 +286,10 @@ figcaption{color:var(--mut);font-style:italic;font-size:12.5px;text-align:center
 <body>
 
 
-  <!-- ============================================================
-     GATE DE ENTRADA  (termos + link da pesquisa)
+<!-- ============================================================
+     GATE DE ENTRADA 
      ============================================================ -->
 <style>
-/* cores do tema; troque os hex se quiser casar com outro esquema */
 body.gate-lock{overflow:hidden;}
 #gate.gate{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;
   padding:18px;background:rgba(3,1,1,.88);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
@@ -299,7 +298,7 @@ body.gate-lock{overflow:hidden;}
 #gate.gate.gate-out{animation:gate-fadeout .46s ease forwards;}
 @keyframes gate-fade{from{opacity:0}to{opacity:1}}
 @keyframes gate-fadeout{to{opacity:0;visibility:hidden}}
-#gate .gate-win{display:flex;flex-direction:column;width:min(820px,96vw);height:min(86vh,860px);
+#gate .gate-win{display:flex;flex-direction:column;width:min(820px,96vw);height:min(88vh,900px);
   background:#0e0606;border:1px solid #8a0f0f;box-shadow:0 0 44px rgba(255,43,43,.18),0 0 0 1px #000 inset;}
 #gate .gate-head{padding:16px 20px 14px;border-bottom:1px solid #3a0808;}
 #gate .gate-title{color:#e10600;font-family:"vga",ui-monospace,monospace;letter-spacing:3px;font-size:15px;
@@ -314,12 +313,16 @@ body.gate-lock{overflow:hidden;}
   color:#ecd9d9;line-height:1.6;font-size:14px;}
 #gate .gate-doc h1{font-size:19px;color:#fff;margin:0 0 12px;}
 #gate .gate-doc h2{font-size:16px;color:#ff5a4d;margin:22px 0 10px;border-bottom:1px solid #2a0d0d;padding-bottom:5px;}
-#gate .gate-doc h3{font-size:14px;color:#ecd9d9;margin:16px 0 8px;}
+#gate .gate-doc h3{font-size:14px;color:#ffb3a3;margin:18px 0 8px;}
 #gate .gate-doc p{margin:0 0 12px;}
 #gate .gate-doc a{color:#ff5a4d;}
+#gate .gate-doc strong{color:#fff;}
 #gate .gate-doc ul,#gate .gate-doc ol{margin:0 0 12px;padding-left:22px;}
-#gate .gate-doc li{margin:4px 0;}
+#gate .gate-doc li{margin:5px 0;}
 #gate .gate-doc blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #8a0f0f;background:#120707;color:#c9a9a9;}
+#gate .gate-doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;}
+#gate .gate-doc th,#gate .gate-doc td{border:1px solid #2a0d0d;padding:7px 10px;text-align:left;vertical-align:top;}
+#gate .gate-doc th{background:#180808;color:#ff5a4d;}
 #gate .gate-doc hr{border:0;border-top:1px solid #2a0d0d;margin:18px 0;}
 #gate .gate-doc code{background:#1a0808;padding:1px 5px;color:#ff5a4d;}
 #gate .gate-end{height:1px;width:100%;}
@@ -351,24 +354,115 @@ body.gate-lock{overflow:hidden;}
     <div class="gate-body">
       <div class="gate-doc" tabindex="0">
         <h1>Jammer Bluetooth Sem Solda</h1>
-<p>Repositório de documentação técnica e de pesquisa em hardware e radiofrequência, de autoria de <strong>H1SS</strong> (Red ∩ Blue · Hardware Research · Hands-on Labs).</p>
+<p>Repositório de documentação técnica e pesquisa em hardware e radiofrequência, de autoria de <strong>H1SS</strong> (Red ∩ Blue · Hardware Research · Hands-on Labs).</p>
 <h2>Sobre o projeto</h2>
-<p>Este repositório reúne a documentação de um projeto experimental envolvendo microcontroladores ESP32 e módulos transceptores NRF24L01+ PA/LNA, operando na faixa ISM de 2,4 GHz. O material registra a experiência de montagem, os componentes utilizados, os desafios encontrados e os conceitos de radiofrequência envolvidos, com propósito exclusivamente didático.</p>
-<p>Trata-se de um projeto de caráter experimental e educacional. Não constitui um equipamento profissional, não oferece qualquer garantia de funcionamento e não deve ser interpretado como uma solução operacional.</p>
+<p>Este repositório reúne a documentação de um projeto experimental envolvendo microcontroladores ESP32 e módulos transceptores NRF24L01+ PA/LNA, operando na faixa ISM de 2,4 GHz.</p>
+<p>O material registra a experiência de montagem, os componentes utilizados, os desafios encontrados e os conceitos de radiofrequência envolvidos, com propósito exclusivamente didático.</p>
+<p>Trata-se de um projeto experimental e educacional. Não constitui um equipamento profissional, não oferece qualquer garantia de funcionamento e não deve ser interpretado como uma solução operacional.</p>
+<p><strong>Importante:</strong> o fato de utilizar componentes comerciais, operar em uma faixa ISM ou apresentar dimensões reduzidas não torna um dispositivo de interferência inofensivo ou automaticamente autorizado.</p>
 <h2>Ambiente de testes e metodologia</h2>
 <p>Todos os procedimentos descritos neste repositório foram realizados em ambiente controlado e exclusivamente em dispositivos de propriedade do próprio autor.</p>
-<p>Durante a execução dos testes, a potência de transmissão e o alcance foram mantidos deliberadamente em níveis muito reduzidos, de modo que nenhum efeito do projeto se propagasse para fora do ambiente controlado enquanto os testes ocorriam. Essa precaução teve como objetivo assegurar que nenhuma comunicação ou dispositivo de terceiros fosse afetado em qualquer momento.</p>
-<p>Em nenhuma etapa houve interferência, intencional ou acidental, em comunicações, redes ou equipamentos alheios.</p>
+<p>Durante a execução dos testes, foram adotadas precauções para reduzir a possibilidade de propagação de sinais para além do ambiente experimental.</p>
+<p>Os testes foram conduzidos com foco na observação técnica do comportamento dos componentes e na compreensão dos mecanismos de comunicação sem fio.</p>
+<p>Este registro não deve ser interpretado como uma autorização para reproduzir experimentos de interferência em ambientes compartilhados ou sobre dispositivos de terceiros.</p>
+<h2>⚠️ Riscos e advertências de segurança</h2>
+<p><strong>Um jammer não é um brinquedo. Interferir em radiofrequência pode ter consequências que vão muito além de desconectar um fone Bluetooth.</strong></p>
+<p>Um dispositivo dessa natureza pode afetar comunicações legítimas, provocar falhas de conectividade e comprometer o funcionamento de equipamentos que dependem de comunicação sem fio.</p>
+<p>Dependendo do ambiente, da potência, da propagação e dos equipamentos presentes, os efeitos podem ultrapassar o dispositivo que se pretendia observar.</p>
+<p>Entre os possíveis riscos estão:</p>
+<ul>
+<li><strong>Interrupção de comunicações:</strong> dispositivos Bluetooth e outras tecnologias que compartilham a faixa de 2,4 GHz podem sofrer perda de conexão, instabilidade ou interrupções.</li>
+<li><strong>Falhas em sistemas de segurança:</strong> determinados sensores, alarmes, câmeras e dispositivos de monitoramento dependem de conexões sem fio. Uma interferência pode comprometer sua comunicação.</li>
+<li><strong>Riscos à vida humana:</strong> equipamentos médicos, sistemas de monitoramento e dispositivos utilizados em situações críticas podem depender de comunicações sem fio. Uma falha pode comprometer um tratamento, atrasar uma resposta de emergência ou contribuir para consequências fatais.</li>
+<li><strong>Prejuízos operacionais:</strong> equipamentos utilizados em estabelecimentos comerciais, empresas e instalações técnicas podem apresentar falhas ou indisponibilidade.</li>
+<li><strong>Consequências legais:</strong> a emissão intencional de sinais destinados a prejudicar comunicações pode violar a legislação brasileira, além de resultar em sanções administrativas e outras responsabilidades legais.</li>
+<li><strong>Responsabilidade civil:</strong> danos materiais, prejuízos financeiros e consequências decorrentes da interrupção de serviços podem gerar obrigações de reparação.</li>
+</ul>
+<h3>Hospitais e locais de atendimento médico</h3>
+<p><strong>NUNCA ATIVE UM DISPOSITIVO DE INTERFERÊNCIA DENTRO OU NAS PROXIMIDADES DE HOSPITAIS, CLÍNICAS OU UNIDADES DE EMERGÊNCIA.</strong></p>
+<p>Hospitais possuem pacientes que dependem de equipamentos de monitoramento, bombas de infusão, sistemas de comunicação e dispositivos de suporte à vida.</p>
+<p>Uma interferência pode comprometer o funcionamento de determinados equipamentos, prejudicar o acompanhamento de um paciente ou contribuir para a interrupção de um tratamento.</p>
+<p><strong>Em uma situação crítica, uma falha dessa natureza pode contribuir para a morte de uma pessoa.</strong> Não é necessário que a interferência seja direcionada ao equipamento médico: basta que um sistema essencial seja afetado.</p>
+<p>Existem publicações médicas que documentam incidentes graves de interferência eletromagnética em equipamentos hospitalares, incluindo um caso de morte associado à interferência de um telefone celular em um respirador.</p>
+<p>Referência: <a href="https://www.mja.com.au/journal/2004/181/3/mobile-phone-interference-medical-equipment-and-its-clinical-relevance" target="_blank" rel="noopener">Mobile phone interference with medical equipment and its clinical relevance – Medical Journal of Australia (2004)</a>.</p>
+<p>Esses registros envolveram outras fontes de radiofrequência, não especificamente este projeto. Ainda assim, demonstram que interferências eletromagnéticas podem ter consequências clínicas reais.</p>
+<h3>Onde você NUNCA deve utilizar um jammer</h3>
+<p>Não ligue, teste ou experimente dispositivos de interferência em ambientes públicos, compartilhados ou próximos de infraestruturas que dependam de comunicações sem fio.</p>
+<p>Alguns exemplos particularmente críticos:</p>
+<table>
+<thead>
+<tr>
+<th>Ambiente</th>
+<th>Risco potencial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hospitais e clínicas</td>
+<td>Comprometimento de equipamentos médicos, monitoramento de pacientes e sistemas de suporte à vida.</td>
+</tr>
+<tr>
+<td>Aeroportos e instalações aeronáuticas</td>
+<td>Interferência em sistemas de comunicação, conectividade e operações aeroportuárias.</td>
+</tr>
+<tr>
+<td>Delegacias, quartéis e instalações de emergência</td>
+<td>Comprometimento de comunicações operacionais e sistemas de segurança.</td>
+</tr>
+<tr>
+<td>Locadoras de veículos</td>
+<td>Interrupção de rastreadores, telemetria, sistemas de monitoramento e outros dispositivos de conectividade.</td>
+</tr>
+<tr>
+<td>Bancos e instituições financeiras</td>
+<td>Instabilidade em sistemas de segurança, monitoramento e dispositivos conectados.</td>
+</tr>
+<tr>
+<td>Indústrias e instalações automatizadas</td>
+<td>Falhas em sensores, controladores e sistemas de comunicação industrial.</td>
+</tr>
+<tr>
+<td>Condomínios e edifícios comerciais</td>
+<td>Interferência em controles de acesso, sensores, alarmes e dispositivos compartilhados.</td>
+</tr>
+<tr>
+<td>Transporte público</td>
+<td>Comprometimento de sistemas de monitoramento, comunicação e operação.</td>
+</tr>
+<tr>
+<td>Instituições de ensino</td>
+<td>Interferência em redes, equipamentos e sistemas utilizados por terceiros.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Atenção:</strong> essa lista não é exaustiva. A ausência de um local ou equipamento nesta relação não significa que seja seguro realizar testes nele.</p>
+<h3>O que você NÃO deve fazer</h3>
+<ul>
+<li>Não ligar o dispositivo em locais públicos ou ambientes compartilhados.</li>
+<li>Não realizar experimentos próximos a hospitais, aeroportos, clínicas ou instalações de emergência.</li>
+<li>Não utilizar o equipamento para desconectar dispositivos de outras pessoas.</li>
+<li>Não tentar interromper rastreadores, alarmes, câmeras, controles de acesso ou sistemas de segurança.</li>
+<li>Não realizar testes em veículos, estabelecimentos comerciais ou infraestruturas de terceiros.</li>
+<li>Não presumir que uma distância aparentemente grande seja suficiente para impedir interferências.</li>
+<li>Não presumir que baixa potência, antenas pequenas ou curto tempo de transmissão eliminem os riscos.</li>
+<li>Não realizar testes de interferência em redes ou dispositivos sem autorização expressa e condições técnicas adequadas.</li>
+<li>Não utilizar o equipamento para ocultar atividades, impedir monitoramento ou contornar mecanismos de segurança.</li>
+</ul>
+<p><strong>Se você não consegue garantir o isolamento do experimento e a ausência de impacto sobre terceiros, não ligue o dispositivo.</strong></p>
 <h2>Finalidade</h2>
-<p>Esta documentação possui finalidade estritamente educacional, de estudo e de pesquisa. O conteúdo destina-se a entusiastas e interessados em compreender o funcionamento de hardware e de tecnologias de radiofrequência, bem como os cuidados e as limitações envolvidos nesse tipo de montagem.</p>
+<p>Esta documentação possui finalidade estritamente educacional, de estudo e pesquisa.</p>
+<p>O conteúdo destina-se a entusiastas e interessados em compreender o funcionamento de hardware e tecnologias de radiofrequência, bem como os cuidados, riscos e limitações envolvidos nesse tipo de montagem.</p>
+<p>O estudo de tecnologias de interferência deve ser acompanhado de responsabilidade técnica, respeito às comunicações de terceiros e observância das regulamentações aplicáveis.</p>
 <h2>Isenção de responsabilidade</h2>
 <p>O autor disponibiliza este material apenas como registro de pesquisa pessoal e estudo técnico.</p>
-<p>O autor não se responsabiliza pelo uso que terceiros venham a fazer das informações aqui contidas. Qualquer pessoa que reproduza, monte ou utilize o conteúdo deste repositório o faz por sua própria conta e risco, assumindo integralmente a responsabilidade por seus atos e por eventuais consequências legais.</p>
-<p>O autor não se responsabiliza por usos indevidos, por danos a terceiros, nem por quaisquer penalidades decorrentes da utilização inadequada deste material por parte de quem o reproduza.</p>
-<p>Interferir deliberadamente em comunicações de terceiros pode causar danos e violar as regulamentações de radiofrequência vigentes. O uso das informações aqui descritas deve respeitar a legislação aplicável.</p>
+<p>A documentação não representa incentivo à interferência em comunicações, à interrupção de serviços ou ao comprometimento de equipamentos de terceiros.</p>
+<p>O autor não autoriza o emprego deste material para atividades ilícitas, sabotagem, interrupção de serviços, comprometimento de sistemas de segurança ou qualquer atividade que possa prejudicar terceiros.</p>
+<p>Qualquer pessoa que reproduza, monte ou utilize o conteúdo deste repositório deverá observar a legislação aplicável e assumir a responsabilidade por suas próprias ações e pelas consequências decorrentes delas.</p>
+<p><strong>Atenção à legislação brasileira:</strong> a utilização de equipamentos destinados a causar interferência prejudicial em serviços de telecomunicações ou radiocomunicações pode violar a legislação vigente. A Lei Geral de Telecomunicações (Lei nº 9.472/1997) prevê sanções para atividades clandestinas de telecomunicações, e a regulamentação da Anatel estabelece requisitos para utilização de equipamentos emissores de radiofrequência.</p>
+<p>A classificação de um equipamento e a legalidade de sua utilização dependem das características técnicas e das circunstâncias concretas. O caráter experimental ou educacional, por si só, não constitui autorização para transmitir sinais de interferência.</p>
 <h2>Autoria</h2>
-<p>Documentação elaborada e mantida por <strong>H1SS</strong>.
-Red ∩ Blue · Hardware Research · Hands-on Labs.</p>
+<p>Documentação elaborada e mantida por <strong>H1SS</strong>.</p>
+<p>Red ∩ Blue · Hardware Research · Hands-on Labs.</p>
         <div class="gate-end" aria-hidden="true"></div>
       </div>
     </div>
@@ -416,7 +510,6 @@ Red ∩ Blue · Hardware Research · Hands-on Labs.</p>
   doc.addEventListener('scroll', function () {
     if (doc.scrollHeight - doc.scrollTop - doc.clientHeight < 28) markRead();
   });
-  // se o documento couber sem rolagem, conta como lido
   requestAnimationFrame(function () {
     if (doc.scrollHeight - doc.clientHeight < 28) markRead();
   });
