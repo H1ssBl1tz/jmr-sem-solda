@@ -285,6 +285,155 @@ figcaption{color:var(--mut);font-style:italic;font-size:12.5px;text-align:center
 </head>
 <body>
 
+
+  <!-- ============================================================
+     GATE DE ENTRADA  (termos + link da pesquisa)
+     ============================================================ -->
+<style>
+/* cores do tema; troque os hex se quiser casar com outro esquema */
+body.gate-lock{overflow:hidden;}
+#gate.gate{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;
+  padding:18px;background:rgba(3,1,1,.88);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  font-family:"term","vga",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  animation:gate-fade .4s ease both;}
+#gate.gate.gate-out{animation:gate-fadeout .46s ease forwards;}
+@keyframes gate-fade{from{opacity:0}to{opacity:1}}
+@keyframes gate-fadeout{to{opacity:0;visibility:hidden}}
+#gate .gate-win{display:flex;flex-direction:column;width:min(820px,96vw);height:min(86vh,860px);
+  background:#0e0606;border:1px solid #8a0f0f;box-shadow:0 0 44px rgba(255,43,43,.18),0 0 0 1px #000 inset;}
+#gate .gate-head{padding:16px 20px 14px;border-bottom:1px solid #3a0808;}
+#gate .gate-title{color:#e10600;font-family:"vga",ui-monospace,monospace;letter-spacing:3px;font-size:15px;
+  text-shadow:0 0 12px rgba(225,6,0,.5);}
+#gate .gate-sub{color:#9a6a6a;font-size:12.5px;margin-top:6px;line-height:1.5;}
+#gate .gate-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+#gate .gate-links a{font-family:"vga",ui-monospace,monospace;font-size:12px;letter-spacing:.5px;
+  color:#ff5a4d;text-decoration:none;border:1px solid #8a0f0f;background:#140606;padding:6px 12px;}
+#gate .gate-links a:hover{background:#e10600;color:#140000;border-color:#e10600;}
+#gate .gate-body{flex:1;min-height:0;position:relative;border-top:1px solid #3a0808;}
+#gate .gate-doc{position:absolute;inset:0;overflow-y:auto;padding:20px 24px;
+  color:#ecd9d9;line-height:1.6;font-size:14px;}
+#gate .gate-doc h1{font-size:19px;color:#fff;margin:0 0 12px;}
+#gate .gate-doc h2{font-size:16px;color:#ff5a4d;margin:22px 0 10px;border-bottom:1px solid #2a0d0d;padding-bottom:5px;}
+#gate .gate-doc h3{font-size:14px;color:#ecd9d9;margin:16px 0 8px;}
+#gate .gate-doc p{margin:0 0 12px;}
+#gate .gate-doc a{color:#ff5a4d;}
+#gate .gate-doc ul,#gate .gate-doc ol{margin:0 0 12px;padding-left:22px;}
+#gate .gate-doc li{margin:4px 0;}
+#gate .gate-doc blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #8a0f0f;background:#120707;color:#c9a9a9;}
+#gate .gate-doc hr{border:0;border-top:1px solid #2a0d0d;margin:18px 0;}
+#gate .gate-doc code{background:#1a0808;padding:1px 5px;color:#ff5a4d;}
+#gate .gate-end{height:1px;width:100%;}
+#gate .gate-foot{border-top:1px solid #3a0808;padding:14px 20px;background:#120707;}
+#gate .gate-agree{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:#ecd9d9;font-size:13.5px;line-height:1.5;}
+#gate .gate-agree input{margin-top:3px;width:16px;height:16px;accent-color:#e10600;flex:none;cursor:pointer;}
+#gate .gate-agree input:disabled{cursor:not-allowed;}
+#gate .gate-ego{color:#9a6a6a;font-style:italic;font-size:12px;margin:8px 0 0 26px;line-height:1.5;}
+#gate .gate-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;flex-wrap:wrap;}
+#gate .gate-hint{color:#9a6a6a;font-family:"vga",ui-monospace,monospace;font-size:11.5px;letter-spacing:1px;}
+#gate .gate-enter{font-family:"vga",ui-monospace,monospace;font-size:14px;letter-spacing:2px;color:#ff5a4d;
+  background:#140606;border:1px solid #8a0f0f;padding:9px 22px;cursor:pointer;text-shadow:0 0 6px rgba(255,43,43,.4);}
+#gate .gate-enter:not(:disabled):hover{background:#e10600;color:#140000;border-color:#e10600;text-shadow:none;}
+#gate .gate-enter:disabled{opacity:.4;cursor:not-allowed;}
+@media(max-width:620px){#gate .gate-win{height:92vh;width:96vw;}#gate .gate-doc{padding:16px 16px;}#gate .gate-ego{margin-left:0;}}
+@media(prefers-reduced-motion:reduce){#gate.gate,#gate.gate.gate-out{animation:none;}}
+</style>
+
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-win">
+    <div class="gate-head">
+      <div id="gate-title" class="gate-title">░▒▓ TERMOS &amp; PESQUISA ▓▒░</div>
+      <div class="gate-sub">Leia os termos abaixo e role até o fim para liberar o aceite. A pesquisa completa está no GitHub.</div>
+      <div class="gate-links">
+        <a href="https://github.com/H1ssBl1tz/jmr-sem-solda/blob/main/jammers-diy-research.md" target="_blank" rel="noopener">▸ Pesquisa completa (research.md)</a>
+        <a href="https://github.com/H1ssBl1tz/jmr-sem-solda/blob/main/README.md" target="_blank" rel="noopener">▸ README no GitHub</a>
+      </div>
+    </div>
+    <div class="gate-body">
+      <div class="gate-doc" tabindex="0">
+        <h1>Jammer Bluetooth Sem Solda</h1>
+<p>Repositório de documentação técnica e de pesquisa em hardware e radiofrequência, de autoria de <strong>H1SS</strong> (Red ∩ Blue · Hardware Research · Hands-on Labs).</p>
+<h2>Sobre o projeto</h2>
+<p>Este repositório reúne a documentação de um projeto experimental envolvendo microcontroladores ESP32 e módulos transceptores NRF24L01+ PA/LNA, operando na faixa ISM de 2,4 GHz. O material registra a experiência de montagem, os componentes utilizados, os desafios encontrados e os conceitos de radiofrequência envolvidos, com propósito exclusivamente didático.</p>
+<p>Trata-se de um projeto de caráter experimental e educacional. Não constitui um equipamento profissional, não oferece qualquer garantia de funcionamento e não deve ser interpretado como uma solução operacional.</p>
+<h2>Ambiente de testes e metodologia</h2>
+<p>Todos os procedimentos descritos neste repositório foram realizados em ambiente controlado e exclusivamente em dispositivos de propriedade do próprio autor.</p>
+<p>Durante a execução dos testes, a potência de transmissão e o alcance foram mantidos deliberadamente em níveis muito reduzidos, de modo que nenhum efeito do projeto se propagasse para fora do ambiente controlado enquanto os testes ocorriam. Essa precaução teve como objetivo assegurar que nenhuma comunicação ou dispositivo de terceiros fosse afetado em qualquer momento.</p>
+<p>Em nenhuma etapa houve interferência, intencional ou acidental, em comunicações, redes ou equipamentos alheios.</p>
+<h2>Finalidade</h2>
+<p>Esta documentação possui finalidade estritamente educacional, de estudo e de pesquisa. O conteúdo destina-se a entusiastas e interessados em compreender o funcionamento de hardware e de tecnologias de radiofrequência, bem como os cuidados e as limitações envolvidos nesse tipo de montagem.</p>
+<h2>Isenção de responsabilidade</h2>
+<p>O autor disponibiliza este material apenas como registro de pesquisa pessoal e estudo técnico.</p>
+<p>O autor não se responsabiliza pelo uso que terceiros venham a fazer das informações aqui contidas. Qualquer pessoa que reproduza, monte ou utilize o conteúdo deste repositório o faz por sua própria conta e risco, assumindo integralmente a responsabilidade por seus atos e por eventuais consequências legais.</p>
+<p>O autor não se responsabiliza por usos indevidos, por danos a terceiros, nem por quaisquer penalidades decorrentes da utilização inadequada deste material por parte de quem o reproduza.</p>
+<p>Interferir deliberadamente em comunicações de terceiros pode causar danos e violar as regulamentações de radiofrequência vigentes. O uso das informações aqui descritas deve respeitar a legislação aplicável.</p>
+<h2>Autoria</h2>
+<p>Documentação elaborada e mantida por <strong>H1SS</strong>.
+Red ∩ Blue · Hardware Research · Hands-on Labs.</p>
+        <div class="gate-end" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="gate-foot">
+      <label class="gate-agree">
+        <input type="checkbox" id="gate-chk" disabled>
+        <span>Li o README e o research, entendi o funcionamento do projeto e estou ciente dos riscos e das restrições legais. Concordo com os termos.</span>
+      </label>
+      <div class="gate-ego">Não, isso não é um passe livre para testar o alcance do seu ego contra o espectro eletromagnético.</div>
+      <div class="gate-actions">
+        <span class="gate-hint" id="gate-hint">Role os termos até o fim para liberar.</span>
+        <button id="gate-enter" class="gate-enter" type="button" disabled>ACESSAR &#9656;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var gate = document.getElementById('gate');
+  if (!gate) return;
+
+  document.body.classList.add('gate-lock');
+  var doc   = gate.querySelector('.gate-doc');
+  var chk   = gate.querySelector('#gate-chk');
+  var enter = gate.querySelector('#gate-enter');
+  var hint  = gate.querySelector('#gate-hint');
+  var read  = false;
+
+  function markRead() {
+    if (read) return;
+    read = true;
+    chk.disabled = false;
+    hint.textContent = 'Agora marque o aceite para continuar.';
+  }
+
+  var end = doc.querySelector('.gate-end');
+  if (end && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) markRead();
+    }, { root: doc, threshold: 0.9 });
+    io.observe(end);
+  }
+  doc.addEventListener('scroll', function () {
+    if (doc.scrollHeight - doc.scrollTop - doc.clientHeight < 28) markRead();
+  });
+  // se o documento couber sem rolagem, conta como lido
+  requestAnimationFrame(function () {
+    if (doc.scrollHeight - doc.clientHeight < 28) markRead();
+  });
+
+  chk.addEventListener('change', function () { enter.disabled = !chk.checked; });
+  enter.addEventListener('click', function () {
+    if (enter.disabled) return;
+    gate.classList.add('gate-out');
+    document.body.classList.remove('gate-lock');
+    setTimeout(function () { if (gate.parentNode) gate.remove(); }, 460);
+  });
+  gate.addEventListener('keydown', function (e) { if (e.key === 'Escape') e.preventDefault(); });
+})();
+</script>
+<!-- ===================== FIM DO GATE ===================== -->
+
+
 <div class="rail left" id="railL"><pre style="margin:0">⌠⌡
  ⌡⌠
   ⌠⌠
